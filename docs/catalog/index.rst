@@ -3,5 +3,6 @@ Catalog
 
 .. toctree::
    :maxdepth: 1
+   :glob:
 
-   track-01
+   track-*
