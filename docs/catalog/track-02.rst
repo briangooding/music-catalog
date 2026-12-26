@@ -2,7 +2,7 @@ Placeholder Two
 ===============
 
 :Mood: tense
-:Tempo: 000 BPM
+:Tempo: 58 BPM
 :Key: your key
 :Length: 0:00
 :Instruments: your instruments
