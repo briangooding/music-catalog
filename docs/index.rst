@@ -17,4 +17,5 @@ documentation for details.
 
    catalog/index
    moods/index
+   how-to-license
 
