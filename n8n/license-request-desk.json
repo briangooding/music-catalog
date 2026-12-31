@@ -1,0 +1,1511 @@
+{
+  "name": "License Request Desk",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f3e686b8-1139-4fa8-a60a-d13f5bced6d7",
+              "name": "Film title",
+              "value": "={{ $json['Film title'] }}",
+              "type": "string"
+            },
+            {
+              "id": "3dcc0b60-b402-4b2e-9706-9c42cada4cd7",
+              "name": "Film type",
+              "value": "={{ $json['Film type'] }}",
+              "type": "string"
+            },
+            {
+              "id": "8744d784-6a30-426e-b999-1ff39449e506",
+              "name": "Use",
+              "value": "={{ $json.Use }}",
+              "type": "string"
+            },
+            {
+              "id": "9c7d8faa-8352-4cc5-80e9-aaca2dc57cda",
+              "name": "Track",
+              "value": "={{ $json.Track }}",
+              "type": "string"
+            },
+            {
+              "id": "ca7465bd-a66e-4586-bb72-d19671f353bf",
+              "name": "Deadline",
+              "value": "={{ $json.Deadline }}",
+              "type": "string"
+            },
+            {
+              "id": "83d08fdc-5b3d-45ce-af2b-d5bb608b085e",
+              "name": "Budget",
+              "value": "={{ $json.Budget }}",
+              "type": "string"
+            },
+            {
+              "id": "936b796d-cc2f-45fd-a854-74465d470d95",
+              "name": "Email",
+              "value": "={{ $json.Email }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -112,
+        432
+      ],
+      "id": "fabaf9cf-7183-4cd6-b1e3-2321445b15a7",
+      "name": "Normalize Inquiry"
+    },
+    {
+      "parameters": {
+        "formTitle": "License a track",
+        "formDescription": "This form is to get more information regarding licensing a track.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Film title",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Film type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Documentary"
+                  },
+                  {
+                    "option": "Short"
+                  },
+                  {
+                    "option": "Feature"
+                  },
+                  {
+                    "option": "Web series"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Use",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Festival and indie"
+                  },
+                  {
+                    "option": "Online"
+                  },
+                  {
+                    "option": "Broadcast"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Track",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Deadline",
+              "fieldType": "date"
+            },
+            {
+              "fieldLabel": "Budget"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -336,
+        432
+      ],
+      "id": "d3867941-99a6-45b0-9562-cd66dc8bab4a",
+      "name": "Form Trigger",
+      "webhookId": "7ae951ff-cb3d-43ad-95e3-bac67f619dd6"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZNmo0RugeB4Q9o7tnsi4SWcjU9TFAn3_FchQsIkXJ0E",
+          "mode": "list",
+          "cachedResultName": "License Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZNmo0RugeB4Q9o7tnsi4SWcjU9TFAn3_FchQsIkXJ0E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZNmo0RugeB4Q9o7tnsi4SWcjU9TFAn3_FchQsIkXJ0E/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "=new",
+            "date": "={{ $('Form Trigger').item.json.submittedAt }}",
+            "email": "={{ $('Normalize Inquiry').item.json.Email }}",
+            "film_title": "={{ $('Normalize Inquiry').item.json['Film title'] }}",
+            "film_type": "={{ $('Normalize Inquiry').item.json['Film type'] }}",
+            "use": "={{ $('Normalize Inquiry').item.json.Use }}",
+            "track": "={{ $('Normalize Inquiry').item.json.Track }}",
+            "deadline": "={{ $('Normalize Inquiry').item.json.Deadline }}",
+            "budget": "={{ $('Normalize Inquiry').item.json.Budget }}",
+            "tier": "={{ $json.tier }}",
+            "quote": "={{ $json.quote }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "film_title",
+              "displayName": "film_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "film_type",
+              "displayName": "film_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "use",
+              "displayName": "use",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "track",
+              "displayName": "track",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "deadline",
+              "displayName": "deadline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "tier",
+              "displayName": "tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "quote",
+              "displayName": "quote",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        784,
+        432
+      ],
+      "id": "fc3e0410-6cc9-4679-a4e7-bad37acb980f",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VUwZpYnGAMDxs2kF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Use }}",
+                    "rightValue": "Festival and indie",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "2d310c10-e1ff-4f02-8912-5296b205a4b9"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Festival and indie"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "a0ba3a6e-cb27-4e3d-b7fc-fbb1b4dab341",
+                    "leftValue": "={{ $json.Use }}",
+                    "rightValue": "Online",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Online"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "86c1f8e3-3725-43f7-812d-181d9a249ba8",
+                    "leftValue": "={{ $json.Use }}",
+                    "rightValue": "Broadcast",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Broadcast"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "ignoreCase": true,
+          "renameFallbackOutput": "Check by hand"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        112,
+        400
+      ],
+      "id": "2720af4b-ba35-4883-ba51-1d7c2914d6fe",
+      "name": "Route by Use"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9afabacb-0492-4c02-ba62-1362e48ede67",
+              "name": "tier",
+              "value": "Festival and indie",
+              "type": "string"
+            },
+            {
+              "id": "7ff3df9d-0df1-489d-bcb4-de3986b534a1",
+              "name": "status",
+              "value": "new",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        336,
+        144
+      ],
+      "id": "9e62524f-c32d-42b6-90ad-78bcd268033d",
+      "name": "Tier Festival"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fa5de088-54c9-45e6-a29e-1f6eda599462",
+              "name": "tier",
+              "value": "Online",
+              "type": "string"
+            },
+            {
+              "id": "cd1bfbcd-2b58-41e0-a430-affef685b5aa",
+              "name": "status",
+              "value": "new",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        336,
+        336
+      ],
+      "id": "58df78fe-b202-4ef6-af32-2ca2ef591f7d",
+      "name": "Tier Online"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6d616127-9a12-4864-befe-9aa11b4d2e81",
+              "name": "tier",
+              "value": "Broadcast",
+              "type": "string"
+            },
+            {
+              "id": "0e0009e0-628e-4872-9919-d25f8b240d2a",
+              "name": "status",
+              "value": "new",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        336,
+        528
+      ],
+      "id": "85a6d852-5c8c-43db-aef0-828d7adfe23e",
+      "name": "Tier Broadcast"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "071374c9-d1cf-46a4-8e5d-eb1770a180b1",
+              "name": "tier",
+              "value": "Check by hand",
+              "type": "string"
+            },
+            {
+              "id": "3067f274-c4b1-4649-86a7-f38f2f4c8554",
+              "name": "status",
+              "value": "new",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        336,
+        720
+      ],
+      "id": "d86baa26-04ec-4811-bc13-d28106b43cc4",
+      "name": "Tier Unknown"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ZNmo0RugeB4Q9o7tnsi4SWcjU9TFAn3_FchQsIkXJ0E",
+          "mode": "list",
+          "cachedResultName": "License Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZNmo0RugeB4Q9o7tnsi4SWcjU9TFAn3_FchQsIkXJ0E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 581987918,
+          "mode": "list",
+          "cachedResultName": "Price list",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZNmo0RugeB4Q9o7tnsi4SWcjU9TFAn3_FchQsIkXJ0E/edit#gid=581987918"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "tier",
+              "lookupValue": "={{ $json.tier }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        560,
+        432
+      ],
+      "id": "94c45255-a0a7-4fe1-ba87-b41c2e10ec6f",
+      "name": "Look up Price",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VUwZpYnGAMDxs2kF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "briangooding@example.com",
+        "subject": "=New license request: {{ $('Normalize Inquiry').item.json['Film title'] }}",
+        "emailType": "text",
+        "message": "=Film: {{ $('Normalize Inquiry').item.json['Film title'] }} ({{ $('Normalize Inquiry').item.json['Film type'] }})\nUse: {{ $('Normalize Inquiry').item.json.Use }}\nTier: {{ $('Look up Price').item.json.tier }}\nQuote: {{ $('Look up Price').item.json.quote }}\nTrack: {{ $('Normalize Inquiry').item.json.Track }}\nDeadline: {{ $('Normalize Inquiry').item.json.Deadline }}\nBudget: {{ $('Normalize Inquiry').item.json.Budget }}\nFilmmaker email: {{ $('Normalize Inquiry').item.json.Email }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1008,
+        432
+      ],
+      "id": "0ecc56bd-c75f-4eec-94d3-7b481660e95d",
+      "name": "Notify Me",
+      "webhookId": "b7c3d998-1ebb-4fff-9912-4e352af55f51",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "kAoiBe6uiZhTgLzx",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Film title: {{ $('Normalize Inquiry').item.json['Film title'] }}\nFilm type: {{ $('Normalize Inquiry').item.json['Film type'] }}\nUse: {{ $('Normalize Inquiry').item.json.Use }}\nTrack asked about: {{ $('Normalize Inquiry').item.json.Track }}\nDeadline: {{ $('Normalize Inquiry').item.json.Deadline }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You draft a short reply that a composer will edit before sending. Thank the filmmaker, repeat the film title, use and track so they can check them, and ask one question about the scene. Under 90 words. Do not mention any price, fee, license term, availability or promise."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1232,
+        432
+      ],
+      "id": "3ac306e1-db3f-46d9-be94-adc80e770e62",
+      "name": "Write Reply"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        1312,
+        672
+      ],
+      "id": "81bf9cbb-47a8-48b8-82c0-bf5367ee2691",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "iN6Y9TSh4NvysIZ5",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "=License request: {{ $('Normalize Inquiry').item.json['Film title'] }}",
+        "message": "=  {{ $json.text }}  Quote: {{ $('Look up Price').item.json.quote }} ({{ $('Look up Price').item.json.tier }})  Thank you, Brian",
+        "options": {
+          "sendTo": "={{ $('Normalize Inquiry').item.json.Email }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1584,
+        432
+      ],
+      "id": "a965beb4-2440-4983-95b0-aa79bfe8a347",
+      "name": "Draft Reply",
+      "webhookId": "acad2696-e4a8-4a4d-8418-2b40ad7e7872",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "kAoiBe6uiZhTgLzx",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZNmo0RugeB4Q9o7tnsi4SWcjU9TFAn3_FchQsIkXJ0E",
+          "mode": "list",
+          "cachedResultName": "License Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZNmo0RugeB4Q9o7tnsi4SWcjU9TFAn3_FchQsIkXJ0E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZNmo0RugeB4Q9o7tnsi4SWcjU9TFAn3_FchQsIkXJ0E/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ $('Form Trigger').item.json.submittedAt }}",
+            "status": "Drafted"
+          },
+          "matchingColumns": [
+            "date"
+          ],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "film_title",
+              "displayName": "film_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "film_type",
+              "displayName": "film_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "use",
+              "displayName": "use",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "track",
+              "displayName": "track",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "deadline",
+              "displayName": "deadline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "tier",
+              "displayName": "tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "quote",
+              "displayName": "quote",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1808,
+        336
+      ],
+      "id": "c0fbf8fb-58b1-4dbc-b4ed-cc6039e35370",
+      "name": "Mark Drafted",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VUwZpYnGAMDxs2kF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "copy",
+        "fileId": {
+          "__rl": true,
+          "value": "17OLiM4tNd0KgtUPPiHH_RGab0CzL2m5rYcBwGxtzlMk",
+          "mode": "list",
+          "cachedResultName": "License Template",
+          "cachedResultUrl": "https://docs.google.com/document/d/17OLiM4tNd0KgtUPPiHH_RGab0CzL2m5rYcBwGxtzlMk/edit?usp=drivesdk"
+        },
+        "name": "=License draft - {{ $('Normalize Inquiry').item.json['Film title'] }} - {{ $('Normalize Inquiry').item.json.Track }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2032,
+        336
+      ],
+      "id": "1038cc2a-40bb-47a3-a9d0-8035b1284ee3",
+      "name": "Copy Template",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "B9CCEA2aDKQM7Rpw",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "replaceAll",
+              "text": "[[FILM_TITLE]]",
+              "replaceText": "={{ $('Normalize Inquiry').item.json['Film title'] }}",
+              "matchCase": true
+            },
+            {
+              "action": "replaceAll",
+              "text": "[[TRACK]]",
+              "replaceText": "={{ $('Normalize Inquiry').item.json.Track }}",
+              "matchCase": true
+            },
+            {
+              "action": "replaceAll",
+              "text": "[[TIER]]",
+              "replaceText": "={{ $('Look up Price').item.json.tier }}",
+              "matchCase": true
+            },
+            {
+              "action": "replaceAll",
+              "text": "[[QUOTE]]",
+              "replaceText": "={{ $('Look up Price').item.json.quote }}",
+              "matchCase": true
+            },
+            {
+              "action": "replaceAll",
+              "text": "[[EMAIL]]",
+              "replaceText": "={{ $('Normalize Inquiry').item.json.Email }}",
+              "matchCase": true
+            },
+            {
+              "action": "replaceAll",
+              "text": "[[DATE]]",
+              "replaceText": "={{ $('Form Trigger').item.json.submittedAt.slice(0, 10) }}",
+              "matchCase": true
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        2256,
+        336
+      ],
+      "id": "fdf3382b-2322-46dc-9599-10902e6149ea",
+      "name": "Fill License",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "G5CtilCUIhTsl2m2",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZNmo0RugeB4Q9o7tnsi4SWcjU9TFAn3_FchQsIkXJ0E",
+          "mode": "list",
+          "cachedResultName": "License Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZNmo0RugeB4Q9o7tnsi4SWcjU9TFAn3_FchQsIkXJ0E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZNmo0RugeB4Q9o7tnsi4SWcjU9TFAn3_FchQsIkXJ0E/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ $('Form Trigger').item.json.submittedAt }}",
+            "license_doc": "=https://docs.google.com/document/d/{{ $('Copy Template').item.json.id }}/edit"
+          },
+          "matchingColumns": [
+            "date"
+          ],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "film_title",
+              "displayName": "film_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "film_type",
+              "displayName": "film_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "use",
+              "displayName": "use",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "track",
+              "displayName": "track",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "deadline",
+              "displayName": "deadline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "tier",
+              "displayName": "tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "quote",
+              "displayName": "quote",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "license_doc",
+              "displayName": "license_doc",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2480,
+        336
+      ],
+      "id": "baf8295b-d91a-424c-a585-8867a5dbc8eb",
+      "name": "Save License Link",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VUwZpYnGAMDxs2kF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZNmo0RugeB4Q9o7tnsi4SWcjU9TFAn3_FchQsIkXJ0E",
+          "mode": "list",
+          "cachedResultName": "License Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZNmo0RugeB4Q9o7tnsi4SWcjU9TFAn3_FchQsIkXJ0E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZNmo0RugeB4Q9o7tnsi4SWcjU9TFAn3_FchQsIkXJ0E/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ $('Form Trigger').item.json.submittedAt }}",
+            "status": "Draft failed"
+          },
+          "matchingColumns": [
+            "date"
+          ],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "film_title",
+              "displayName": "film_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "film_type",
+              "displayName": "film_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "use",
+              "displayName": "use",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "track",
+              "displayName": "track",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "deadline",
+              "displayName": "deadline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "tier",
+              "displayName": "tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "quote",
+              "displayName": "quote",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "license_doc",
+              "displayName": "license_doc",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1808,
+        528
+      ],
+      "id": "6d0808a3-6c48-479a-a0f5-e4eae409b025",
+      "name": "Mark Draft Failed",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VUwZpYnGAMDxs2kF",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Form Trigger": {
+      "main": [
+        [
+          {
+            "node": "Normalize Inquiry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Inquiry": {
+      "main": [
+        [
+          {
+            "node": "Route by Use",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Notify Me",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Use": {
+      "main": [
+        [
+          {
+            "node": "Tier Festival",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tier Online",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tier Broadcast",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tier Unknown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tier Festival": {
+      "main": [
+        [
+          {
+            "node": "Look up Price",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tier Online": {
+      "main": [
+        [
+          {
+            "node": "Look up Price",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tier Broadcast": {
+      "main": [
+        [
+          {
+            "node": "Look up Price",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tier Unknown": {
+      "main": [
+        [
+          {
+            "node": "Look up Price",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look up Price": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Me": {
+      "main": [
+        [
+          {
+            "node": "Write Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write Reply",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Reply": {
+      "main": [
+        [
+          {
+            "node": "Draft Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Reply": {
+      "main": [
+        [
+          {
+            "node": "Mark Drafted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Draft Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Drafted": {
+      "main": [
+        [
+          {
+            "node": "Copy Template",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Copy Template": {
+      "main": [
+        [
+          {
+            "node": "Fill License",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fill License": {
+      "main": [
+        [
+          {
+            "node": "Save License Link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "UdtkY9E4fpPh95yM",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "beb840ca-00a6-450d-8b54-17ee7ade2d2e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "235bb3d475057dc7a6bb5c5e504a374f19698ee5020e50b282ef3c83489c7a43"
+  },
+  "nodeGroups": [],
+  "id": "hEnHzG4nyLnJJDrs",
+  "tags": []
+}

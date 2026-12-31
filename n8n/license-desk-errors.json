@@ -1,0 +1,66 @@
+{
+  "name": "License Desk Errors",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "98dc284a-0a61-4840-8124-c44d8e98c405",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "briangooding@example.com",
+        "subject": "=License desk error: {{ $json.workflow.name }}",
+        "message": "={{ $json.execution.error.message }}-failed at: {{ $json.execution.lastNodeExecuted }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        272,
+        -224
+      ],
+      "id": "c77786a2-92cb-426e-9f70-572b467c85a1",
+      "name": "Alert Brian",
+      "webhookId": "2c46bbca-63ca-4b01-9bae-8370a563a804",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "kAoiBe6uiZhTgLzx",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Alert Brian",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7f62f43a-dd3e-45cf-a58c-fa07d9516326",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "235bb3d475057dc7a6bb5c5e504a374f19698ee5020e50b282ef3c83489c7a43"
+  },
+  "nodeGroups": [],
+  "id": "UdtkY9E4fpPh95yM",
+  "tags": []
+}
